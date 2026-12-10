@@ -97,3 +97,17 @@ dsh plugin remove dsh-bnnbot
 ```
 
 数据在 `<工作区>/Bot/用户数据/`，需要手动删。删之前先备份。
+
+
+## 9. 本地自检（开发者）
+
+裸克隆后直接跑 `node scripts/check.mjs` 会报找不到 `@deepseek-ai/*`（内部包由 DSH 提供）。
+用脚本建一个开发副本并链接依赖：
+
+```bash
+node scripts/dev-setup.mjs
+cd ~/.dsh/repos-dev/dsh-bnnbot
+node scripts/check.mjs
+```
+
+仓库本身不打包这些内部包（体积 200MB+，且应跟随 DSH 版本）。
