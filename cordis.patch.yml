@@ -1,0 +1,13 @@
+# dsh-bnnbot 的 bundle patch
+#
+# 用户数据层与工具集。路径全部走 Config，不在这里写死。
+# 留空 = 自动推导（见 lib/paths/resolve.js）。
+- insert:
+    - id: bnnbot
+      name: 'dsh-bnnbot'
+      config:
+        enabled: true
+        workspaceRoot: ''
+        userDataRoot: ''
+        dataRoot: ''
+        debug: false

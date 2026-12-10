@@ -1,0 +1,68 @@
+{
+  "name": "dsh-bnnbot",
+  "version": "0.29.0",
+  "description": "QQ bot 用户数据层与工具集：统一路径、统一注册表、统一读写。为 DeepSeek Harness 设计。",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "lib/**/*.js",
+    "locale/*.json",
+    "docs/**",
+    "cordis.patch.yml",
+    "README.md",
+    "CHANGELOG.md",
+    "PRIVACY.md",
+    "SECURITY.md",
+    "THIRD-PARTY.md",
+    "LICENSE",
+    "lib/**/*.mjs"
+  ],
+  "scripts": {
+    "test": "node test/run.mjs",
+    "check": "node scripts/check.mjs"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "qqbot",
+    "data",
+    "cordis-plugin"
+  ],
+  "license": "MIT",
+  "author": "Bnnforce",
+  "engines": {
+    "node": ">=20"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.1.0",
+    "@deepseek-ai/dsh-tools": ">=0.2.2-rc.1"
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "~3.19.0"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "engines": {
+      "dsh": ">=0.2.2-rc.1"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Bnnforce/dsh-bnnbot.git"
+  },
+  "homepage": "https://github.com/Bnnforce/dsh-bnnbot#plugin",
+  "bugs": {
+    "url": "https://github.com/Bnnforce/dsh-bnnbot/issues"
+  }
+}
