@@ -146,3 +146,79 @@ Bot/scripts/qqbot-preflight.mjs    # 全局门禁
 ```
 
 模块加载失败只 warn，不影响主流程；但**新模块必须跑过 `verify-modules.mjs`**。
+
+## 八、模块生命周期
+
+```
+apply() 启动
+  ↓
+modulesAutoInstall → 把 modules/official/* 铺到 {工作区}/Bot/modules/（已存在则跳过）
+  ↓
+scan       扫目录，读 module.prop / meta
+  ↓
+state      读 state/modules.json 判断启用
+  ↓
+load       启用且未加载 → 动态 import + 执行 register(ctx)
+  ↓
+注册       工具进 ctx.tools / 任务进 scheduler / 事件进 bus / 能力进 caps
+  ↓
+运行       未知工具 / 未知 kind 一律走主插件
+```
+
+**失败隔离**：单模块 register 抛错只 warn，不影响主流程其他模块。
+
+## 九、调试模块
+
+```bash
+# 1. 扫到了吗
+node -e "import('./lib/modules/scan.js').then(m => console.log(m.scanModules({ paths: { modulesRoot: '<工作区>/Bot/modules' } })))"
+
+# 2. 启用状态
+cat {工作区}/Bot/用户数据/state/modules.json
+
+# 3. 加载日志（重启后在 DSH 日志里看）
+# [bnnbot] INFO [模块] 已加载 play-dice v1.0.0
+# [bnnbot] WARN [模块] 加载失败 xxx：原因
+```
+
+面板「扩展模块」页也能看：内置 / 官方 / 外部三组，带启用状态与扫描错误。
+
+## 十、常见坑
+
+| 现象 | 原因 | 修法 |
+|---|---|---|
+| 模块不加载 | config.modulesEnabled=false | 改为 true（默认就是 true） |
+| 工具没出现 | 工具名与内置重名 | 换名；加载时会报「工具重名」 |
+| kind 报未知 | 模块没声明就用了 | 先 ctx.kind({...}) |
+| 改了代码没生效 | 模块已加载过（进程内缓存） | 重启 DSH |
+| zip 装不上 | 缺 module.prop / apiVersion 不对 / id 冲突 | 看面板错误提示 |
+| 卡片发不出 | 模块里用了 ctx.card() | 卡片只能走 botplay（命令上下文不发卡片） |
+
+## 十一、官方模块剖析
+
+6 个官方模块是最好的参考实现：
+
+| 模块 | 看点 |
+|---|---|
+| play-checkin | 最小完整示例：结算 + 卡片 + 文本兜底 |
+| play-fortune | 确定性随机（seed = 日期 + openid） |
+| play-rps | 输入归一 + 判定 + 积分 |
+| play-dice | 表达式解析 + 边界（最多 20 颗 / 1000 面） |
+| play-lottery | 扣分与退款的原子性 |
+| play-pairing | 加权随机 + 候选池 + 每日上限 |
+
+```bash
+ls modules/official/play-checkin/
+# module.prop  index.mjs
+cat modules/official/play-checkin/module.prop
+```
+
+## 十二、发布清单
+
+- [ ] module.prop 有 id / name / version / apiVersion
+- [ ] index.mjs 导出 register(ctx)
+- [ ] 工具名不重名、只做自己那件事
+- [ ] 失败路径给人话（不抛未捕获异常）
+- [ ] node scripts/check-features.mjs 通过
+- [ ] 打 zip：node scripts/pack-modules.mjs <id>
+- [ ] zip 能在干净环境装上并启用
