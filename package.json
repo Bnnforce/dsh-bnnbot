@@ -1,6 +1,6 @@
 {
   "name": "dsh-bnnbot",
-  "version": "0.33.0",
+  "version": "0.34.0",
   "description": "QQ bot 用户数据层与工具集：统一路径、统一注册表、统一读写。为 DeepSeek Harness 设计。",
   "type": "module",
   "main": "lib/index.js",
