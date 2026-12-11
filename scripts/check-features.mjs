@@ -29,7 +29,8 @@ const { normalizeConfig } = await import(join(ROOT, 'lib', 'config.js'));
 const { resolvePaths } = await import(join(ROOT, 'lib', 'paths', 'resolve.js'));
 const { loadRegistry } = await import(join(ROOT, 'lib', 'data', 'registry.js'));
 
-const WS = process.env.REGRESSION_WORKSPACE || '/storage/emulated/0/DSH';
+// 工作区：显式覆盖 > 环境 > 从包目录向上两级（本脚本在 <workspace>/repos/dsh-bnnbot/scripts）
+const WS = process.env.REGRESSION_WORKSPACE || process.env.DSH_WORKSPACE || join(ROOT, '..', '..');
 const cfg = normalizeConfig({ workspaceRoot: WS });
 const paths = resolvePaths(cfg, existsSync);
 const registry = loadRegistry(paths).registry;

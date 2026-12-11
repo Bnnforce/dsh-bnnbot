@@ -22,7 +22,8 @@ import { fileURLToPath } from 'node:url';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = dirname(HERE);
 // 注意：DSH 工具执行时会把 DSH_WORKSPACE 指到 tmp 沙箱，所以这里不接受它，只认显式参数。
-const REAL_WORKSPACE = process.env.REGRESSION_WORKSPACE || '/storage/emulated/0/DSH';
+// 工作区：显式覆盖 > 环境 > 从包目录向上两级（<workspace>/repos/dsh-bnnbot/scripts）
+const REAL_WORKSPACE = process.env.REGRESSION_WORKSPACE || process.env.DSH_WORKSPACE || join(ROOT, '..', '..');
 const REAL_USERDATA = join(REAL_WORKSPACE, 'Bot', '用户数据');
 const fast = process.argv.includes('--fast');
 
