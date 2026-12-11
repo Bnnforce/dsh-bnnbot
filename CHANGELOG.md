@@ -1,5 +1,97 @@
 # CHANGELOG
 
+## 0.36.0 — 2026-12-11
+
+### 修：上下文注入抑制丢失
+
+QQ 会话里又出现 `runtime-context` / `time-context` / `skill-catalog` 注入。
+根因：抑制代码原本在 bnnbotbox 里，它停用后没人再调 `systemPrompt.suppressRuntimeContext()`。
+
+- 归位到本插件：apply 时调 `suppressRuntimeContext()`，关闭本作用域所有运行时上下文注入
+- 新增 `config.suppressContext`（默认 true，可关）
+- 前提仍需内核补丁 `Bot/维护/05-工具/patch-suppress-context.mjs`（三处 required:false，已验证生效）
+
+注意：只影响**新消息**；旧会话历史里的注入记录不会消失。
+
+## 0.35.0 — 2026-12-11
+
+### 黑话写能力补齐（确认/删除/候选）
+
+之前扩展包的「确认/删除黑话」写的是旧目录 `Bot/人格/黑话本`，插件读的是 `Bot/用户数据/content/slang`，
+导致**确认了但不生效**。现在：
+
+- `caps.slang` 新增 approve / remove / writeCandidates / dropCandidate（全部写插件数据目录）
+- 新确认的词**插到列表最前**，注入文本（有长度上限）优先包含它
+- 扩展包 `approve.mjs` / `store.writeCandidates` 改为优先走 caps，本地实现仅作回落
+
+## 0.34.0 — 2026-12-11
+
+### 新增：运行期全量回归
+
+管理桥 `test.regression()`：三段共 22 项 ——
+- 运行期自检 12 项（复用 selftest）
+- 真实数据冒烟 7 项（注册表落盘、类别数、抽样读每类、扩展包任务、日志、审计）
+- 内容读写闭环 3 项（写/读/清理，cache 临时目录）
+
+单元测试（test/unit）仍需在仓库跑：生产安装不带测试目录，且插件内不能 spawn node。
+
+## 0.33.0 — 2026-12-11
+
+### 新增：扩展包任务可启停
+
+`tasks.externalToggle(id, enabled)`：写 `Bot/任务中心/tasks.json`（写前备份到 archive/bak/tasks），记审计。
+面板任务中心里扩展包任务的「启用/停用」按钮走它。
+
+## 0.32.0 — 2026-12-11
+
+### 新增：扩展包任务（只读）
+
+管理桥 `tasks.external()`：读 `Bot/任务中心/tasks.json`，把扩展包的 15 个任务（生日祝福/群史/日记/生活流/工具剪枝…）暴露给面板，只读（由 qqbot 任务中心调度）。
+
+## 0.31.0 — 2026-12-11
+
+### 回归体系精简 + 接入面板
+
+- 新增 `scripts/regression.mjs`：一条命令跑「24 个单测 + 12 项运行期自检 + 真实数据只读冒烟」
+- 运行期自检从 6 项扩到 **12 项**（+路径一致/读写闭环/调度器/事件桥/日志/管理桥能力）
+- 自检支持 `offline`：临时环境自动跳过依赖数据的 3 项，不计失败
+- 管理桥 `test.run(opts)` 支持参数
+- 旧扩展包的 116 个 mock 测试已归档（不再维护）
+
+## 0.30.0 — 2026-12-11
+
+### 新增：面板三级页的内容管理能力
+
+管理桥新增 `content` / `logs` / `test`：
+
+| 能力 | 方法 | 说明 |
+|---|---|---|
+| content | list / read / write / remove / restore | 记忆数据的增删改查；写前备份到 archive/bak，删进 archive/trash |
+| logs | list / read | 日志列表与尾部读取（≤500 行，只允许 logs 目录内） |
+| test | run | 运行期自测（真读一条、写探测、写审计、解析任务状态、查扩展包） |
+
+权限：只有注册表 `writable=owner / owner_or_self` 的数据集可写；
+system 生成的（消息存档/群史/关系分/成员/生活流）只读。
+JSON 按**文件后缀**校验，坏 JSON 不落盘。
+
+`data/io/write` 补 `movePath` / `removePath`（跨设备安全，唯一移动入口）。
+
+### 测试
+
+`verify-content-api.mjs` 24 项断言全通过。
+
+## 0.29.2 — 2026-12-11
+
+### 修：面板路径来源改为管理桥
+
+`bridge.paths.info()` 补全 `paths` 字段（content/config/state/logs/cache/archive/dataRoot/extData/qqbotData…），
+新增 `bridge.paths.registry()` 返回内存注册表。
+
+面板的 `currentPaths()` / `currentRegistry()` 改为**优先走管理桥**，
+不再自己推导工作区（曾在 tmp 工具沙箱里推出错误路径，导致「一致性检查/维护」读错注册表）。
+
+配合 UI 0.5.1。
+
 ## 0.29.1 — 2026-12-11
 
 ### 修：面板体检「数据根可写」误报失败
