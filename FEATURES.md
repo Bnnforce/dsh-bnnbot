@@ -90,3 +90,14 @@
 - `requested_by` 必须在插件 config 的 `ownerIds` 里，才能跑「仅主人」工具。
 - 所有工具都要求 openid 是 32 位十六进制，不猜不编。
 - `read_on_this_day` / `read_memoir` 不返回 openid。
+
+
+## 六、内容管理与诊断能力（0.30.0）
+
+管理桥新增：
+
+- `content`：list / read / write（写前备份）/ remove（软删）/ restore
+- `logs`：list / read（尾部 ≤500 行）
+- `test`：run（运行期自测）
+
+只放开 `writable=owner / owner_or_self` 的数据集；系统生成的只读。
