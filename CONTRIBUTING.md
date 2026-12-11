@@ -133,3 +133,18 @@ cp package.json CHANGELOG.md <仓库路径>/
 - 架构问题：先看 `AGENTS.md`（AI 协作规范）与本文
 - 门禁红了：按报错信息改，别绕过测试
 - 不确定边界：优先「插件做实现、扩展包做适配、面板只调桥」
+
+
+## 十二、写模块（推荐扩展方式）
+
+功能优先做成模块，不改主插件核心。
+
+完整指南见 [MODULES.md](MODULES.md)，最小步骤：
+
+1. 写 `modules/official/<id>/module.prop + index.mjs`（或单文件 `<id>.mjs`）
+2. `export default { register(ctx) { ctx.tool(...) } }`
+3. 跑 `node scripts/check-features.mjs` + `node test/run.mjs`
+4. `node scripts/pack-modules.mjs` 打 zip
+5. 面板「系统 › 模块」启用（需 `config.modulesEnabled`）
+
+**不要**为了加功能改 `lib/tools/index.js` 的清单——那会让模块化失效。

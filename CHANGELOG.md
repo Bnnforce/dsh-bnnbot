@@ -1,5 +1,21 @@
 # CHANGELOG
 
+## 0.38.0 — 2026-12-11
+
+### 模块化：玩法拆分 + zip 分发
+
+**玩法已拆为官方模块**（抽签/猜拳/骰子/抽奖/结缘/签到），主插件工具 33 → 26。
+
+- `modules/official/*` 6 个官方模块，随包发布，首次安装默认启用
+- `lib/modules/`：scan / state / loader / zip / install
+- 受限 ctx：kind/tool/task/cap/on/points/games/rng/policy/assertId/config
+- 模块任务注册（scheduler.add）、事件注册、能力注册（caps 原型链叠加）
+- zip 安全解压：zip-slip / 文件数 / 单文件 / 总大小 / apiVersion / id 冲突
+- `scripts/pack-modules.mjs` 打包 + index.json
+- 配置：modulesEnabled / modulesDefaultEnabled / modulesAutoInstall
+
+验收：verify-modules 20 项、verify-modules-zip 20 项、play 17/17、全功能 52 项。
+
 ## 0.37.1 — 2026-12-11
 
 ### 文档：新人开发指南

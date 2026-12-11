@@ -1,0 +1,7 @@
+id=play-pairing
+name=结缘
+version=1.0.0
+author=Bnnforce
+apiVersion=1
+description=抽一个群友结缘
+requires=points

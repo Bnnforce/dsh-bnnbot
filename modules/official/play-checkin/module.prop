@@ -1,0 +1,7 @@
+id=play-checkin
+name=签到
+version=1.0.0
+author=Bnnforce
+apiVersion=1
+description=每天签到领积分
+requires=points

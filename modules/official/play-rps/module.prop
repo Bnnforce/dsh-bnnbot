@@ -1,0 +1,7 @@
+id=play-rps
+name=猜拳
+version=1.0.0
+author=Bnnforce
+apiVersion=1
+description=和爱莉希雅猜拳
+requires=points

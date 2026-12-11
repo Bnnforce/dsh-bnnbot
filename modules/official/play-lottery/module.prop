@@ -1,0 +1,7 @@
+id=play-lottery
+name=抽奖
+version=1.0.0
+author=Bnnforce
+apiVersion=1
+description=花 30 分抽一次奖
+requires=points

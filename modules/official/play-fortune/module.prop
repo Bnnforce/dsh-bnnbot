@@ -1,0 +1,7 @@
+id=play-fortune
+name=抽签
+version=1.0.0
+author=Bnnforce
+apiVersion=1
+description=每天一次的抽签
+requires=points

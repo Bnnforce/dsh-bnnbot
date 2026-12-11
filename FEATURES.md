@@ -101,3 +101,49 @@
 - `test`：run（运行期自测）
 
 只放开 `writable=owner / owner_or_self` 的数据集；系统生成的只读。
+
+
+## 七、模块系统（毛坯房 + 模块）
+
+主插件只保留基础设施，玩法与功能以模块形式加载。
+
+### 官方模块（随包发布，首次安装默认启用）
+
+| 模块 | 内容 |
+|---|---|
+| play-checkin | 每日签到 |
+| play-fortune | 每日抽签 |
+| play-rps | 猜拳 |
+| play-dice | 掷骰子 |
+| play-lottery | 抽奖（30 分一次） |
+| play-pairing | 结缘 |
+
+工具总数：主插件 26 个 + 官方模块 6 个 = 32 个。
+
+### 模块能力
+
+| 能注册 | 接口 |
+|---|---|
+| 数据类 | `ctx.kind({id,path,format,scope,writable})` |
+| 工具 | `ctx.tool({name,read,make})` |
+| 任务 | `ctx.task({id,everyMs,run})` |
+| 事件 | `ctx.on(type,fn)` |
+| 能力 | `ctx.cap('x.y',fn)` |
+| 资源 | `ctx.asset(name)` |
+
+### 管理桥
+
+- `modules()` 分类与模块清单
+- `modulesAdmin()` 内置 + 外部模块（含启用状态）
+- `modulesToggle(id, enabled)`
+- `modulesInstallOfficial()` 铺设官方模块
+- `modulesInstallZip(base64)` 安装 zip（默认停用）
+- `modulesUninstall(id)` 卸载（进归档）
+
+### 配置
+
+| 键 | 默认 | 说明 |
+|---|---|---|
+| `modulesEnabled` | false | 外部模块总开关 |
+| `modulesDefaultEnabled` | false | 外部模块默认启用 |
+| `modulesAutoInstall` | true | 启动时铺官方模块 |
