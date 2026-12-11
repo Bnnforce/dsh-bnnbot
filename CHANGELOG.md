@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 0.29.1 — 2026-12-11
+
+### 修：面板体检「数据根可写」误报失败
+
+`lib/data/io/write.js` 的 `probeWritable()` 用了 `writeFileSync` 但顶部没 import，
+函数被 try/catch 包着 → 抛 ReferenceError 被吞 → 永远返回 false。
+面板概览「体检」因此显示「数据根可写 ✗ 写入失败」，实际目录可写。
+
+已补 import。`probeWritable` 实测返回 true。
+
 ## 0.29.0 — 2026-12-10
 
 ### 新增：管理桥（面板可管）
